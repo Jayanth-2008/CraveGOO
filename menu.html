@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | CraveGoo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Crave<span>Goo.</span></div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="menu.html" class="active">Menu</a>
+            <a href="orders.html">My Orders</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="cart.html" class="cart-link">
+                🛒 Cart <span id="cart-count">0</span>
+            </a>
+            <a href="admin.html" class="admin-btn">Admin</a>
+        </div>
+    </header>
+
+    <section class="menu-header">
+        <p class="tagline">OUR MENU</p>
+        <h1>Explore Our <span>Delicious Food</span></h1>
+        <p>Find your favorite meal and order it fresh!</p>
+
+        <input type="text" id="search-input" placeholder="Search your favorite food...">
+    </section>
+
+    <section class="menu-section">
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-category="All">All</button>
+            <button class="filter-btn" data-category="Pizza">Pizza</button>
+            <button class="filter-btn" data-category="Burgers">Burgers</button>
+            <button class="filter-btn" data-category="Biryani">Biryani</button>
+            <button class="filter-btn" data-category="Desserts">Desserts</button>
+            <button class="filter-btn" data-category="Drinks">Drinks</button>
+        </div>
+
+        <div class="food-grid" id="food-container"></div>
+    </section>
+
+    <footer class="footer">
+        <div class="logo">Crave<span>Goo.</span></div>
+        <p>Good food brings people together.</p>
+        <p class="copyright">© 2026 CraveGoo. All rights reserved.</p>
+    </footer>
+
+    <script src="js/food.js"></script>
+</body>
+</html>

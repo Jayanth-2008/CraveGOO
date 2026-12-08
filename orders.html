@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | CraveGoo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Crave<span>Goo.</span></div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="orders.html" class="active">My Orders</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="checkout.html" class="cart-link">Checkout</a>
+            <a href="admin.html" class="admin-btn">Admin</a>
+        </div>
+    </header>
+
+    <section class="orders-header">
+        <p class="tagline">YOUR FOOD JOURNEY</p>
+        <h1>My <span>Orders</span></h1>
+        <p>Track your orders and enjoy every bite!</p>
+    </section>
+
+    <main class="orders-container">
+        <div class="orders-heading">
+            <h2>Order History</h2>
+            <span id="order-count">0 Orders</span>
+        </div>
+
+        <div id="orders-list"></div>
+    </main>
+
+    <footer class="footer">
+        <div class="logo">Crave<span>Goo.</span></div>
+        <p>Good food brings people together.</p>
+        <p class="copyright">© 2026 CraveGoo. All rights reserved.</p>
+    </footer>
+
+    <script src="js/orders.js"></script>
+</body>
+</html>

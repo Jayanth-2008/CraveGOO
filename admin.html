@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | CraveGoo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="admin-login" id="login-section">
+        <div class="login-card">
+            <div class="logo">Crave<span>Goo.</span></div>
+            <h2>Admin Login</h2>
+            <p>Welcome back! Login to manage your restaurant.</p>
+
+            <form id="login-form">
+                <label>Username</label>
+                <input type="text" id="username" placeholder="Enter username" required>
+
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Enter password" required>
+
+                <button type="submit" class="login-btn">Login</button>
+                <p id="login-error"></p>
+            </form>
+
+            <a href="index.html" class="back-home">← Back to Home</a>
+        </div>
+    </div>
+
+    <div class="admin-layout" id="dashboard-section" style="display:none">
+
+        <aside class="sidebar">
+            <div class="logo">Crave<span>Goo.</span></div>
+
+            <p class="sidebar-label">MAIN MENU</p>
+
+            <button class="sidebar-link active" data-section="dashboard">
+                <span>▦</span> Dashboard
+            </button>
+
+            <button class="sidebar-link" data-section="foods">
+                <span>🍔</span> Food Management
+            </button>
+
+            <button class="sidebar-link" data-section="orders">
+                <span>📦</span> Orders
+            </button>
+
+            <div class="sidebar-bottom">
+                <a href="index.html">← View Website</a>
+                <button id="logout-btn">Logout</button>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+
+            <header class="admin-header">
+                <div>
+                    <h2 id="page-title">Dashboard</h2>
+                    <p>Welcome to CraveGoo administration</p>
+                </div>
+                <div class="admin-profile">
+                    <span>Administrator</span>
+                    <div class="profile-icon">A</div>
+                </div>
+            </header>
+
+            <section class="admin-section active" id="dashboard">
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>Total Food Items</span>
+                        <h2 id="total-foods">0</h2>
+                        <p>Available in menu</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Total Orders</span>
+                        <h2 id="total-orders">0</h2>
+                        <p>Customer orders</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Total Revenue</span>
+                        <h2 id="total-revenue">₹0</h2>
+                        <p>From delivered orders</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Pending Orders</span>
+                        <h2 id="pending-orders">0</h2>
+                        <p>Waiting for processing</p>
+                    </div>
+                </div>
+
+                <div class="admin-panel">
+                    <div class="panel-heading">
+                        <h3>Recent Orders</h3>
+                        <button class="text-btn" data-go="orders">View All</button>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-orders"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="admin-section" id="foods">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Food Management</h3>
+                        <p>Manage your restaurant food menu</p>
+                    </div>
+                    <button class="primary-btn" id="add-food-btn">+ Add Food</button>
+                </div>
+
+                <div class="admin-panel">
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Food</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="food-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="food-form-card" id="food-form-card" style="display:none">
+                    <h3 id="form-title">Add New Food</h3>
+
+                    <form id="food-form">
+                        <input type="hidden" id="food-id">
+
+                        <label>Food Name</label>
+                        <input type="text" id="food-name" required>
+
+                        <label>Category</label>
+                        <select id="food-category" required>
+                            <option value="Pizza">Pizza</option>
+                            <option value="Burgers">Burgers</option>
+                            <option value="Biryani">Biryani</option>
+                            <option value="Desserts">Desserts</option>
+                            <option value="Drinks">Drinks</option>
+                        </select>
+
+                        <label>Price (₹)</label>
+                        <input type="number" id="food-price" min="1" required>
+
+                        <label>Image URL</label>
+                        <input type="url" id="food-image" required>
+
+                        <label>Description</label>
+                        <input type="text" id="food-description" required>
+
+                        <div class="form-actions">
+                            <button type="submit" class="primary-btn">Save Food</button>
+                            <button type="button" id="cancel-food" class="cancel-btn">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+            </section>
+
+            <section class="admin-section" id="orders">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Order Management</h3>
+                        <p>View and update customer orders</p>
+                    </div>
+                </div>
+
+                <div class="admin-panel">
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Phone</th>
+                                    <th>Items</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Update</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script src="js/food.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

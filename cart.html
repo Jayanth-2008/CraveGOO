@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart | CraveGoo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Crave<span>Goo.</span></div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="orders.html">My Orders</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="cart.html" class="cart-link active">
+                🛒 Cart <span id="cart-count">0</span>
+            </a>
+            <a href="admin.html" class="admin-btn">Admin</a>
+        </div>
+    </header>
+
+    <section class="cart-header">
+        <p class="tagline">YOUR SELECTION</p>
+        <h1>My <span>Shopping Cart</span></h1>
+        <p>Review your delicious choices before checkout.</p>
+    </section>
+
+    <section class="cart-section">
+
+        <div class="cart-items-container">
+            <div class="cart-title">
+                <h2>Cart Items</h2>
+                <span id="item-count">0 Items</span>
+            </div>
+
+            <div id="cart-items"></div>
+
+            <a href="menu.html" class="continue-shopping">← Continue Shopping</a>
+        </div>
+
+        <div class="cart-summary">
+            <h2>Order Summary</h2>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <strong id="subtotal">₹0</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Delivery Fee</span>
+                <strong id="delivery">₹30</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Tax (5%)</span>
+                <strong id="tax">₹0</strong>
+            </div>
+
+            <div class="summary-total">
+                <span>Total</span>
+                <strong id="total">₹0</strong>
+            </div>
+
+            <button id="checkout-btn" class="checkout-btn">
+                Proceed to Checkout →
+            </button>
+
+            <p class="secure-text">Fresh food, delivered with care.</p>
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        <div class="logo">Crave<span>Goo.</span></div>
+        <p>Good food brings people together.</p>
+        <p class="copyright">© 2026 CraveGoo. All rights reserved.</p>
+    </footer>
+
+    <script src="js/cart.js"></script>
+</body>
+</html>
