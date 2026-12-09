@@ -4,4 +4,3 @@ Developed by :
               2500049097-M.J.HARSHA VARDHAN
               2500049095-T.VIJAY
               2500049093-P.KARTHIK
-              2500049079-D.KALILULLA
